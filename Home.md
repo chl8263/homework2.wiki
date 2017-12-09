@@ -51,7 +51,6 @@ login 화면은 custom 을 만들었으며 security 를 사용하여 mysql에 �
 home 화면은 학기별 이수학점 조회, 이수 구분별 학점 조회, 수강신청하기, 수강신청 조회 중 하나를 선택하여 controller 에게 넘겨 줍니다
 
 >home.jsp
-<pre>
 	    <div>
 		    <p>
 			    <a href="${pageContext.request.contextPath}/one">학기별 이수학점 조회 </a>
@@ -63,20 +62,20 @@ home 화면은 학기별 이수학점 조회, 이수 구분별 학점 조회, �
 			<a href="${pageContext.request.contextPath}/four"> 수강신청 조회 </a>
 		</p>
 	</div>
-</pre>
+
 
 ### 학기별 이수학점 조회
 
 학기별 이수 죄회를 클릭시에 controller 는 @RequestMapping("/one") 을 받아 service에게 DAO 에서 결과를 받아 model 에 저장한 값을 요청합니다.
 
 >controller
-<body>
+<pre>
 @RequestMapping("/one")
 	public String showhaks(Model model) {
 		List<One> one = hakService.getOne();
 		model.addAttribute("one", one);
 		return "one";
 	}
-</body>
+</pre>
 	
 
