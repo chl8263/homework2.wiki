@@ -5,7 +5,7 @@
 * 이수 구분별 학점 조회
 * 수강 신청하기
 * 수강 신청 조회
-login 화면으로 security 를 사용하여 mysql에 저장되어 있는 값을 가지고 custom 된 로그인을 수행합니다
 
-
-
+### login
+login 화면은 custom 을 만들었으며 security 를 사용하여 mysql에 저장되어 있는 값을 가지고 custom 된 로그인을 수행합니다
+>내용
