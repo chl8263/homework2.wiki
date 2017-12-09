@@ -128,3 +128,142 @@ public List<Hak> getOne_link(int year , int semester) {
 		});
 	}
 </pre>
+
+### 이수 구분별 학점 조회
+이수 구분별 학점 조회를 선택한다면 지금까지 내가 들은 과목들의 이수구분별로 학점을 나태내며 총학점까지 나타냅니다
+>controller
+<pre>
+@RequestMapping("/two")
+	public String showTwo(Model model) {
+		List<Two> two = hakService.getTwo();
+		Sum total = hakService.sum();
+		model.addAttribute("two",two);
+		model.addAttribute("sum",total);
+		return "two";
+	}
+</pre>
+>service
+<pre>
+public List<Two> getTwo() {
+		return hakDAO.getTwo();
+	}
+</pre>
+>DAO
+<pre>
+public List<Two> getTwo() {
+		String sqlstatement = "select `check` , sum(score) from hak group by `check`";
+		return jdbcTemplate.query(sqlstatement, new RowMapper<Two>() {
+			@Override // 레코드
+			public Two mapRow(ResultSet rs, int rowNum) throws SQLException { // 레코드들을 객체로 바꿔주는 곳 우리가 직접 정의
+				Two two = new Two();
+				two.setName(rs.getString("check"));
+				two.setValue(rs.getInt("sum(score)"));
+				return two;
+			}
+		});
+	}
+</pre>
+### 수강 신청하기
+수강신청하기를 누르면 원하는 정보를 입력한후 신청 버튼을 누르게 됩니다 <br>
+신청 버튼을 누른다면 controller 의 decreate 에 Mapping 이 되고 DB에 넣는 작업을 수행하게 됩니다.
+>controller
+<pre>
+@RequestMapping("/three")
+	public String showThree(Model model) {
+		model.addAttribute("three",new Hak());
+		return "three";
+	}
+@RequestMapping("/docreate")
+	private String doCreate(Model model, @Valid Hak hak , BindingResult result) {
+		
+		if(result.hasErrors()) {
+			System.out.println("===Form data does not validated");
+			List<ObjectError> errors = result.getAllErrors();
+			for(ObjectError error : errors) {
+				System.out.println(error.getDefaultMessage());
+			}
+			return "createoffer";
+		}
+		hakService.insert(hak);
+		System.out.println("asdsd");
+		return "hak_create";
+	}
+</pre>
+>service
+<pre>
+public List<Hak> getThree() {
+		return hakDAO.getThree();
+	}
+public void insert(@Valid Hak hak) {
+		hakDAO.insert(hak);		
+	}
+</pre>
+>DAO
+<pre>
+public List<Hak> getThree() {
+		String sqlstatement = "select * from hak ";
+		return jdbcTemplate.query(sqlstatement, new RowMapper<Hak>() {
+
+			@Override // 레코드
+			public Hak mapRow(ResultSet rs, int rowNum) throws SQLException { // 레코드들을 객체로 바꿔주는 곳 우리가 직접 정의
+				Hak hak = new Hak();
+				hak.setYear(rs.getInt("year"));
+				hak.setSemester(rs.getInt("semester"));
+				hak.setCode(rs.getString("code"));
+				hak.setName(rs.getString("name"));
+				hak.setCheck(rs.getString("check"));
+				hak.setScore(rs.getInt("score"));
+				return hak;
+
+			}
+		});
+	}
+public boolean insert(Hak hak) {
+		int year = hak.getYear();
+		int semester = hak.getSemester();
+		String code = hak.getCode();
+		String name = hak.getName();
+		String check = hak.getCheck();
+		int score = hak.getScore();
+		
+		String sqlStatement = "insert into hak (year,semester,code,name,`check`,score) values(?,?,?,?,?,?)";
+		return (jdbcTemplate.update(sqlStatement,new Object[] {year,semester,code,name,check,score}) ==1);
+	}
+</pre>
+### 수강 신청 조회
+수강신청 조회는 2018년도에 사용자가 수강신청을 한 과목들을 DB에 꺼내어 내용을 보여줍니다
+>controller
+<pre>
+@RequestMapping("/four")
+	public String showFour(Model model) {
+		List<Hak> hak = hakService.getFour();
+		model.addAttribute("four", hak);
+		return "four";
+	}
+</pre>
+>service
+<pre>
+public List<Hak> getFour() {
+		return hakDAO.getFour();
+	}
+</pre>
+>DAO
+<pre>
+public List<Hak> getFour() {
+		String sqlstatement = "select * from hak where year='2018'";
+		return jdbcTemplate.query(sqlstatement, new RowMapper<Hak>() {
+
+			@Override // 레코드
+			public Hak mapRow(ResultSet rs, int rowNum) throws SQLException { // 레코드들을 객체로 바꿔주는 곳 우리가 직접 정의
+				Hak hak = new Hak();
+				hak.setYear(rs.getInt("year"));
+				hak.setSemester(rs.getInt("semester"));
+				hak.setCode(rs.getString("code"));
+				hak.setName(rs.getString("name"));
+				hak.setCheck(rs.getString("check"));
+				hak.setScore(rs.getInt("score"));
+				return hak;
+			}
+		});
+	}
+</pre>
