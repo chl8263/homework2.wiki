@@ -51,6 +51,7 @@ login 화면은 custom 을 만들었으며 security 를 사용하여 mysql에 �
 home 화면은 학기별 이수학점 조회, 이수 구분별 학점 조회, 수강신청하기, 수강신청 조회 중 하나를 선택하여 controller 에게 넘겨 줍니다
 
 >home.jsp
+<body>
 	<div>
 		<p>
 			<a href="${pageContext.request.contextPath}/one">학기별 이수학점 조회 </a>
@@ -62,6 +63,6 @@ home 화면은 학기별 이수학점 조회, 이수 구분별 학점 조회, �
 			<a href="${pageContext.request.contextPath}/four"> 수강신청 조회 </a>
 		</p>
 	</div>
-
+</body>
 
 
