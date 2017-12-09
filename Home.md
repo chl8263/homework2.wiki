@@ -70,11 +70,13 @@ home 화면은 학기별 이수학점 조회, 이수 구분별 학점 조회, �
 학기별 이수 죄회를 클릭시에 controller 는 @RequestMapping("/one") 을 받아 service에게 DAO 에서 결과를 받아 model 에 저장한 값을 요청합니다.
 
 >controller
+<body>
 @RequestMapping("/one")
 	public String showhaks(Model model) {
 		List<One> one = hakService.getOne();
 		model.addAttribute("one", one);
 		return "one";
 	}
+</body>
 	
 
