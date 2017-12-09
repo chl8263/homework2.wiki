@@ -1,6 +1,7 @@
 # 1392081 최원균 과제 
 ## 목차
 * login
+* home 
 * 학기별 이수 학점 조회 
 * 이수 구분별 학점 조회
 * 수강 신청하기
@@ -8,7 +9,7 @@
 
 ### login
 login 화면은 custom 을 만들었으며 security 를 사용하여 mysql에 저장되어 있는 값을 가지고 custom 된 로그인을 수행합니다
->코드
+>login.jsp
 <body onload='document.loginForm.username.focus();'>
 
 	<div id="login-box">
@@ -44,4 +45,24 @@ login 화면은 custom 을 만들었으며 security 를 사용하여 mysql에 �
 	</div>
 
 </body>
->내용
+
+### home
+
+home 화면은 학기별 이수학점 조회, 이수 구분별 학점 조회, 수강신청하기, 수강신청 조회 중 하나를 선택하여 controller 에게 넘겨 줍니다
+
+>home.jsp
+<body>
+	<div>
+		<p>
+			<a href="${pageContext.request.contextPath}/one">학기별 이수학점 조회 </a>
+		<p>
+			<a href="${pageContext.request.contextPath}/two"> 이수 구분별 학점 조회</a>
+		<p>
+			<a href="${pageContext.request.contextPath}/three"> 수강신청하기</a>
+		<p>
+			<a href="${pageContext.request.contextPath}/four"> 수강신청 조회 </a>
+		</p>
+	</div>
+</body>
+
+
