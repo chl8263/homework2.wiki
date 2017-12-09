@@ -45,7 +45,8 @@ login 화면은 custom 을 만들었으며 security 를 사용하여 mysql에 �
 	</div>
 
 </body>
-<img src="C:\Users\Note\Desktop\새 폴더\login.png">
+
+v![aa](C:\Users\Note\Desktop\새 폴더\login)
 ### home
 
 home 화면은 학기별 이수학점 조회, 이수 구분별 학점 조회, 수강신청하기, 수강신청 조회 중 하나를 선택하여 controller 에게 넘겨 줍니다
